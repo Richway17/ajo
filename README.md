@@ -63,6 +63,14 @@ flowchart LR
   CG --> CGAPI
 ```
 
+## How Solana is used
+
+- An Anchor program on devnet holds every circle's money in a program-owned vault (a PDA). No person, including the circle creator, can withdraw from it.
+- Members connect a Solana wallet (Phantom or any Wallet Standard wallet) and sign each contribution themselves.
+- When everyone has paid for the round, the program sends the full pot to the next seat in the payout order.
+- A server-side sponsor wallet pays the network fees, so members never need to hold SOL. It only signs transactions that pass the guard rules in Sponsored fees below.
+- Each circle has a pay link that also works as a Solana Action (Blink).
+
 ## Program instructions
 
 Anchor 0.31, `program/programs/ajo/src/lib.rs`. The IDL is also stored onchain at `BjkMuuTSuKJ4B9ej4857XpKYWG2zEw44BbnpxniShGzb` (devnet), so Solana Explorer decodes the instructions.
@@ -89,7 +97,7 @@ State: a `Circle` account (PDA `["circle", creator, circle_id]`) with the mint, 
 
 A failing instruction is rejected by preflight simulation before it costs the sponsor anything. `web/scripts/sponsor-regression.mjs` exercises these rules against a running deployment.
 
-## CoinGecko usage
+## How CoinGecko API is used
 
 All CoinGecko calls run on the server in `web/lib/coingecko.ts`, behind `/api/cg`. The API key is read from `COINGECKO_API_KEY` and never reaches the browser. With a key the app uses `pro-api.coingecko.com` and the `x-cg-pro-api-key` header; without one it falls back to the public API and limits history to 365 days.
 
