@@ -1,0 +1,11 @@
+{
+  "name": "Ajo Test USDC",
+  "symbol": "tUSDC",
+  "description": "Test USDC for Ajo rotating savings circles on Solana devnet. Not real money and not redeemable for USDC.",
+  "image": "https://ajo-richway2.vercel.app/tusdc.png",
+  "external_url": "https://ajo-richway2.vercel.app",
+  "properties": {
+    "files": [{ "uri": "https://ajo-richway2.vercel.app/tusdc.png", "type": "image/png" }],
+    "category": "fungible"
+  }
+}

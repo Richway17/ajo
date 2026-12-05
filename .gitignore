@@ -1,0 +1,15 @@
+node_modules/
+.next/
+target/
+.anchor/
+test-ledger/
+.vercel/
+.env
+.env.*
+!.env.example
+*.keypair.json
+*-keypair.json
+id.json
+*.log
+*.tsbuildinfo
+.DS_Store

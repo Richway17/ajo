@@ -1,0 +1,35 @@
+Ajo test results, 5 Dec 2026 (all times WAT)
+
+1. Program tests (anchor test, local validator) ~15:55: 5 passing
+  - members hold zero SOL (provider wallet acts as fee sponsor / rent payer)
+  - rejects bad circles (seat count, missing creator name, round length, amount)
+  - opens 3 seats; members claim them from the link
+  - runs all three rounds and pays each seat in order
+  - flags a late payment and dissolves a stalled circle with refunds
+
+2. Sponsor regression (web/scripts/sponsor-regression.mjs), local ~15:55 and
+   https://ajo-richway2.vercel.app ~16:04: 9/9 PASS both times
+  PASS  create + wallet compute budget (Phantom style): 200
+  PASS  join + wallet compute budget: 200
+  PASS  join with no compute budget: 200
+  PASS  contribute + wallet compute budget: 200
+  PASS  blink pay (budget pre-set by server, fee payer = sponsor): confirmed
+  PASS  refuse huge priority fee / duplicate budget ixs / two Ajo ixs / SOL transfer
+  member SOL balances after: 0 0 0
+
+3. Browser e2e against Solana devnet + local production build (scripts/e2e-shots.mjs) ~16:00:
+  practice circle (create, faucet, pay, auto or nudged practice pay, pot to round 2);
+  invite join from a second 0-SOL wallet; pay link; Blink confirmed with sponsor as fee payer;
+  OG image 200. Wallet SOL after: 0 / 0.
+
+4. Live checks (scripts/live-check.mjs, scripts/live-shots2.mjs) ~16:04:
+  gasless create, invite join, practice member, faucet, Blink pay all confirmed;
+  guard refuses transfer and sponsor-as-member; page loads fire no /api/sponsor calls,
+  no 4xx, no horizontal overflow.
+
+5. On-chain metadata and IDL (devnet):
+  - Metaplex metadata for mint A4gXHc8QvbC693YzUKUHQoYutQPfd3rR9RmcMzdVMhHu
+    name "Ajo Test USDC", symbol "tUSDC", uri https://ajo-richway2.vercel.app/tusdc.json
+    metadata PDA 9h1DeLq9G454WSFKX31XReXM1TdGLe39ACuoUK71PjQS
+  - Anchor IDL initialized at BjkMuuTSuKJ4B9ej4857XpKYWG2zEw44BbnpxniShGzb
+    (create_circle, join_circle, contribute, release_payout, dissolve, claim_refund)
